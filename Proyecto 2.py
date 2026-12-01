@@ -1,4 +1,4 @@
-roductos = {
+Productos = {
     "Leche": 25,
     "Pan": 15,
     "Huevos": 40,
