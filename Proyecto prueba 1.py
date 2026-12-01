@@ -1,5 +1,5 @@
-DESCUENTO = 0.10          # 10 % de descuento
-MINIMO_DESCUENTO = 500    # compra mínima para aplicar el descuento
+DESCUENTO = 0.10          
+MINIMO_DESCUENTO = 500    
 
 
 Productos = {
@@ -10,12 +10,11 @@ Productos = {
     "Café": 120,
 }
 
-# ---------- LISTA ----------
-# Cada elemento del Carrito es una TUPLA: (producto, cantidad, subtotal)
+
 Carrito = []
 
 
-# ---------- FUNCIONES ----------
+
 def mostrar_menu():
     print("\n===== TIENDA =====")
     print("1. Ver Productos")
@@ -27,12 +26,11 @@ def mostrar_menu():
 
 def mostrar_Productos():
     print("\n--- Productos ---")
-    for nombre, precio in Productos.items():      # BUCLE FOR sobre el diccionario
+    for nombre, precio in Productos.items():      
         print(f"{nombre}: ${precio}")
 
 
 def pedir_cantidad():
-    # BUCLE WHILE: repite hasta que la cantidad sea un entero positivo
     while True:
         try:
             cantidad = int(input("Cantidad: "))
@@ -46,19 +44,19 @@ def pedir_cantidad():
 
 def agregar_al_Carrito():
     nombre = input("Producto: ").strip().capitalize()
-    if nombre not in Productos:                    # CONDICIONAL
+    if nombre not in Productos:                    
         print("Ese producto no existe.")
         return
     cantidad = pedir_cantidad()
-    subtotal = Productos[nombre] * cantidad        # operador aritmético
-    Carrito.append((nombre, cantidad, subtotal))   # se agrega una TUPLA
+    subtotal = Productos[nombre] * cantidad        
+    Carrito.append((nombre, cantidad, subtotal))   
     print(f"Agregado: {cantidad} x {nombre} = ${subtotal}")
 
 
 def calcular_total():
     total = 0
-    for producto, cantidad, subtotal in Carrito:   # desempaqueta cada tupla
-        total += subtotal                          # operador de asignación
+    for producto, cantidad, subtotal in Carrito:   
+        total += subtotal                          
     return total
 
 
@@ -74,14 +72,14 @@ def mostrar_Carrito():
     total = calcular_total()
     print(f"Subtotal: ${total}")
 
-    # CONDICIONAL con operador de comparación
+    
     if total >= MINIMO_DESCUENTO:
         ahorro = total * DESCUENTO
         total -= ahorro
         print(f"Descuento del 10 %: -${ahorro:.2f}")
     print(f"TOTAL A PAGAR: ${total:.2f}")
 
-    # SET: productos distintos que hay en el Carrito (sin repetir)
+    
     distintos = set()
     for producto, cantidad, subtotal in Carrito:
         distintos.add(producto)
@@ -90,7 +88,6 @@ def mostrar_Carrito():
 
 def main():
     opcion = ""
-    # BUCLE WHILE: el menú se repite hasta elegir "Salir"
     while opcion != "5":
         mostrar_menu()
         opcion = input("Elige una opción: ")
